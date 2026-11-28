@@ -18,6 +18,7 @@ const siteChatSection = document.getElementById("assistente");
 const siteChatHistory = [];
 const siteChatSessionId = crypto.randomUUID();
 let requestId = null;
+let siteChatReferralRequested = false;
 
 function validatePhone() {
   const digits = phoneInput.value.replace(/\D/g, "");
@@ -140,6 +141,7 @@ siteChatForm?.addEventListener("submit", async (event) => {
 });
 
 siteChatContact?.addEventListener("click", () => {
+  siteChatReferralRequested = true;
   recordConversion("site_chat_contact_clicked", "site-chat");
   document.getElementById("interesse")?.scrollIntoView({ behavior: "smooth", block: "start" });
   document.getElementById("interest-name")?.focus({ preventScroll: true });
@@ -165,9 +167,10 @@ submitButton.addEventListener("click", async () => {
 
   try {
     const url = new URL(window.location.href);
-    const source = url.searchParams.get("utm_source")?.toLowerCase() === "instagram" || url.searchParams.get("utm_medium")?.toLowerCase() === "bio"
-      ? "instagram_bio"
-      : url.searchParams.get("utm_source")?.toLowerCase() === "linktree" ? "linktree" : "website:mentoria_sales_page";
+    const source = siteChatReferralRequested ? "site_chat"
+      : url.searchParams.get("utm_source")?.toLowerCase() === "instagram" || url.searchParams.get("utm_medium")?.toLowerCase() === "bio"
+        ? "instagram_bio"
+        : url.searchParams.get("utm_source")?.toLowerCase() === "linktree" ? "linktree" : "website:mentoria_sales_page";
     const response = await fetch(intakeUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: config.key },

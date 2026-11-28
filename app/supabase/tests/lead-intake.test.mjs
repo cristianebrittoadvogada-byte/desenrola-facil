@@ -54,6 +54,22 @@ test("captura rejeita consentimento ausente, fonte não aprovada e dados inváli
   assert.equal(validateLeadPayload({ ...validPayload, company_website: "spam" }).code, "honeypot");
 });
 
+test("origem site_chat é aceita apenas com consentimento explícito de contato", () => {
+  const fromChat = validateLeadPayload({ ...validPayload, source: "site_chat", contact_consent: true });
+  assert.equal(fromChat.ok, true);
+  assert.equal(fromChat.value.source, "site_chat");
+  assert.equal(validateLeadPayload({ ...validPayload, source: "site_chat", contact_consent: false }).code, "contact_consent_required");
+});
+
+test("migração habilita site_chat sem alterar o acesso privilegiado da RPC", async () => {
+  const sql = await readFile(new URL("../migrations/20261128205759_allow_site_chat_lead_source.sql", import.meta.url), "utf8");
+  assert.match(sql, /p_source not in \('website:mentoria_sales_page','instagram_bio','linktree','site_chat'\)/);
+  assert.match(sql, /security definer[\s\S]*set search_path = ''/i);
+  assert.match(sql, /revoke all on function public\.capture_public_mentoria_lead[\s\S]*from public, anon, authenticated/i);
+  assert.match(sql, /grant execute on function public\.capture_public_mentoria_lead[\s\S]*to service_role/i);
+  assert.doesNotMatch(sql, /\b(drop|truncate|delete\s+from)\b/i);
+});
+
 test("migração é aditiva e RPC não é executável por anon ou authenticated", async () => {
   const sql = await readFile(new URL("../migrations/20261121140000_public_mentoria_leads.sql", import.meta.url), "utf8");
   assert.doesNotMatch(sql, /\b(drop|truncate|delete\s+from)\b/i);
@@ -88,6 +104,9 @@ test("página salva antes de liberar WhatsApp e registra evento sem dados pessoa
   const waPosition = script.indexOf("continueLink.href = buildInterestWhatsAppUrl");
   assert.ok(savePosition >= 0 && waPosition > savePosition);
   assert.match(script, /lead_saved_to_crm/);
+  assert.match(script, /siteChatReferralRequested = true/);
+  assert.match(script, /siteChatReferralRequested \? "site_chat"/);
+  assert.match(script, /contact_consent: document\.getElementById\("interest-consent"\)\.checked/);
   const conversionRecorder = script.match(/function recordConversion\([\s\S]*?\n}/)?.[0] ?? "";
   assert.ok(conversionRecorder);
   assert.doesNotMatch(conversionRecorder, /\b(name|phone|email|goal)\s*:/i);

@@ -7,6 +7,7 @@ const allowedSources = new Set([
   "website:mentoria_sales_page",
   "instagram_bio",
   "linktree",
+  "site_chat",
 ]);
 
 export function isAllowedOrigin(origin) {
