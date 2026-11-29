@@ -69,8 +69,20 @@
     </section>
 
     <section class="investment" id="investimento">
-      <div class="investment-copy"><p class="eyebrow">INVESTIMENTO</p><h2>Mentoria Desenrola Fácil®</h2><p>Online · 3 meses · turma de até 20 participantes</p><p>12 encontros coletivos e uma conversa individual inicial de acolhimento e alinhamento.</p><p class="fine-print">À vista ou em até três parcelas no cartão; os juros da operadora ficam a cargo da pessoa contratante.</p></div>
-      <div class="investment-price"><strong>R$ 3.000,00</strong><a class="button button-light" data-cta-location="investment" href="https://loja.infinitepay.io/cristiane-britto-rra/sku-015b84b8ad9e-mentoria-desenrola-facil" target="_blank" rel="noopener noreferrer">Contratar Mentoria</a><p class="fine-print">Pagamento processado pela InfinitePay. Confira Pix, parcelas e condições antes de confirmar.</p></div>
+      <div class="investment-copy"><p class="eyebrow">INVESTIMENTO</p><h2>Mentoria Desenrola Fácil®</h2><p>Online · 3 meses · turma de até 20 participantes</p><p>12 encontros coletivos e uma conversa individual inicial de acolhimento e alinhamento.</p><p class="fine-print">Pagamento por Pix ou cartão. Confira as opções de parcelamento e as taxas exibidas pela InfinitePay antes de confirmar.</p></div>
+      <div class="investment-price"><strong>R$ 3.000,00</strong><a class="button button-light" data-cta-location="investment" id="checkout-cta" href="https://loja.infinitepay.io/cristiane-britto-rra/sku-015b84b8ad9e-mentoria-desenrola-facil" target="_blank" rel="noopener noreferrer">Contratar Mentoria</a><p class="fine-print">Pagamento processado pela InfinitePay. Você confere e confirma os dados no checkout.</p>
+        <form id="checkout-form" class="checkout-form" hidden>
+          <label for="checkout-name">Nome completo</label><input id="checkout-name" name="full_name" maxlength="160" autocomplete="name" required>
+          <label for="checkout-email">E-mail</label><input id="checkout-email" name="email" type="email" maxlength="320" autocomplete="email" required>
+          <label for="checkout-phone">WhatsApp</label><input id="checkout-phone" name="phone" type="tel" inputmode="tel" maxlength="24" placeholder="(21) 99999-9999" autocomplete="tel" required>
+          <label class="consent"><input id="checkout-notice" type="checkbox" required><span>Entendi que meus dados serão usados para criar o pedido, preencher o checkout da InfinitePay e registrar a compra no CRM. <a href="./privacidade.html">Política de privacidade</a>.</span></label>
+          <label class="honeypot" aria-hidden="true" for="checkout-company-website">Não preencha este campo</label><input class="honeypot" id="checkout-company-website" name="company_website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="button button-primary" id="checkout-submit" type="submit">Continuar para pagamento</button>
+          <p id="checkout-message" class="form-message" role="status" aria-live="polite"></p>
+          <a id="legacy-checkout-fallback" class="text-link" href="https://loja.infinitepay.io/cristiane-britto-rra/sku-015b84b8ad9e-mentoria-desenrola-facil" target="_blank" rel="noopener noreferrer" hidden>Usar o checkout atual da loja</a>
+        </form>
+        <p id="checkout-return-status" class="form-message" role="status" aria-live="polite" hidden></p>
+      </div>
     </section>
 
     <section class="section site-chat-section" id="assistente" aria-labelledby="site-chat-title" hidden>
