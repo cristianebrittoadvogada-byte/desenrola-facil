@@ -73,6 +73,18 @@ import_map = "./functions/asaas-webhook/deno.json"
 verify_jwt = true
 import_map = "./functions/payments/deno.json"
 
+# InfinitePay checkout is public but validates origin, customer payload,
+# one-time privacy notice, and IP rate limits in the function itself.
+[functions.infinitepay-checkout]
+verify_jwt = false
+import_map = "./functions/infinitepay-checkout/deno.json"
+
+# InfinitePay webhooks have no signature; payment truth is checked directly
+# with the provider API before any CRM sale is confirmed.
+[functions.infinitepay-webhook]
+verify_jwt = false
+import_map = "./functions/infinitepay-webhook/deno.json"
+
 # Public sales-page intake validates the origin, payload, consent, honeypot,
 # and per-IP request rate before using a server-side service credential.
 [functions.lead-intake]
