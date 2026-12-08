@@ -50,11 +50,14 @@ test("página mantém WhatsApp correto, consentimento e layout responsivo", asyn
     readPage("../web/mentoria/index.html"), readPage("../web/mentoria/styles.css"), readPage("../web/mentoria/page.js"),
   ]);
   const links = [...html.matchAll(/href="(https:\/\/wa\.me\/[^\"]+)"/g)].map((match) => new URL(match[1]));
-  assert.ok(links.length >= 2);
+  assert.equal(links.length, 1);
   for (const link of links) assert.equal(link.pathname, `/${BUSINESS_WHATSAPP_NUMBER}`);
+  assert.match(html, /id="whatsapp-direct" href="https:\/\/wa\.me\//);
+  assert.match(html, /id="whatsapp-continue"[^>]+hidden/);
+  assert.match(script, /continueLink\.href = buildInterestWhatsAppUrl\(/);
   assert.match(html, /metodologia PPDD/i);
-  assert.match(html, /formato híbrido/i);
-  assert.match(html, /três parcelas no cartão/);
+  assert.match(html, /online durante três meses/i);
+  assert.match(html, /Pagamento por Pix ou cartão/);
   assert.match(html, /Autorizo a equipe Desenrola Fácil/);
   assert.match(html, /interest-phone[^>]+type="tel"[^>]+inputmode="tel"/);
   assert.match(css, /@media\(max-width:520px\)/);
