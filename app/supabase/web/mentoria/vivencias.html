@@ -60,13 +60,15 @@
         <select id="v-intencao" name="intent" required>
           <option value="">Escolha uma opção</option><option value="quero-participar">Quero conversar para participar</option><option value="depende-investimento">Quero saber o investimento e o que inclui</option><option value="acompanhar">Quero saber quando houver novidades</option>
         </select>
-        <label for="v-nome">Seu nome</label>
-        <input id="v-nome" name="name" required minlength="2" maxlength="160" autocomplete="name">
-        <label for="v-telefone">WhatsApp com DDD</label>
-        <input id="v-telefone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required>
-        <label class="consent"><input name="contact_consent" type="checkbox" required><span>Autorizo a equipe Desenrola Fácil a me contatar pelo WhatsApp sobre as vivências que solicitei. <a href="./privacidade.html#vivencias">Como meus dados são usados</a>.</span></label>
+        <div id="v-contato" hidden>
+          <label for="v-nome">Seu nome</label>
+          <input id="v-nome" name="name" required minlength="2" maxlength="160" autocomplete="name" disabled>
+          <label for="v-telefone">WhatsApp com DDD</label>
+          <input id="v-telefone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required disabled>
+          <label class="consent"><input name="contact_consent" type="checkbox" required disabled><span>Autorizo a equipe Desenrola Fácil a me contatar pelo WhatsApp sobre as vivências que solicitei. <a href="./privacidade.html#vivencias">Como meus dados são usados</a>.</span></label>
+        </div>
         <label class="honeypot" aria-hidden="true">Deixe em branco<input name="company_website" tabindex="-1" autocomplete="off"></label>
-        <button class="button button-primary" type="submit" disabled>Entrar na lista</button>
+        <button class="button button-primary" type="submit" disabled>Preparar escolhas</button>
         <p class="form-message" id="v-status" role="status" tabindex="-1"></p>
         <a class="text-link" id="v-whatsapp" href="https://wa.me/5521967371083?text=Ol%C3%A1%21%20Tenho%20interesse%20nas%20Viv%C3%AAncias%20Desenrola%20F%C3%A1cil." target="_blank" rel="noopener noreferrer">Prefiro conversar pelo WhatsApp</a>
         <noscript><p class="fine-print">Use o link do WhatsApp para falar com a equipe.</p></noscript>

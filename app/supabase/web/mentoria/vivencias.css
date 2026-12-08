@@ -14,6 +14,8 @@
 .vivencia-form .button { margin-top: 8px; }
 .vivencia-form .button:disabled { opacity: .65; cursor: default; }
 .vivencia-form .text-link { text-decoration: underline; }
+.vivencia-form #v-contato { display: grid; gap: 9px; }
+.vivencia-form #v-contato > label:not(.consent) { margin-top: 7px; font-size: .8rem; font-weight: 600; }
 .vivencia-assinatura { border-left: 2px solid #b59758; padding-left: 14px; font: 1.2rem Georgia, serif; }
 @media (max-width: 720px) {
   .vivencia-etapas, .vivencia-interesse { grid-template-columns: 1fr; }

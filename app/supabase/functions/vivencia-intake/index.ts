@@ -50,9 +50,13 @@ export async function handleInterest(request: Request) {
     new Response(body ? JSON.stringify(body) : null, { status, headers });
   if (request.headers.get("origin") !== origin) return reply(403, { error: "origin_not_allowed" });
   headers.set("access-control-allow-origin", origin);
-  headers.set("access-control-allow-methods", "POST, OPTIONS");
+  headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
   headers.set("access-control-allow-headers", "apikey, content-type");
   if (request.method === "OPTIONS") return reply(204);
+  if (request.method === "GET") {
+    const configured = Deno.env.get("SUPABASE_URL") && Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    return configured ? reply(204) : reply(503, { error: "intake_unavailable" });
+  }
   if (request.method !== "POST") return reply(405, { error: "method_not_allowed" });
   const address = request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "unknown";
   const addressHash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(address));
