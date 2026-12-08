@@ -1,5 +1,14 @@
 import { buildInterestWhatsAppUrl, resolveInterestSource } from "./lead-whatsapp.mjs";
 
+const pageSource = resolveInterestSource(new URLSearchParams(window.location.search));
+if (pageSource === "instagram_bio") {
+  for (const link of document.querySelectorAll("[data-vivencias-link]")) {
+    const url = new URL(link.href);
+    url.searchParams.set("utm_source", "ig");
+    link.href = url.href;
+  }
+}
+
 const form = document.getElementById("interest-form");
 const status = document.getElementById("form-message");
 const continueLink = document.getElementById("whatsapp-continue");
