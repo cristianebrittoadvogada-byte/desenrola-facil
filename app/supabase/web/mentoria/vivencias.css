@@ -1,0 +1,21 @@
+.vivencia-intro { background: #111; color: #fff; border-bottom: 1px solid #c7a45d; padding: clamp(52px, 9vw, 130px) clamp(24px, 10vw, 150px); }
+.vivencia-intro .eyebrow { color: #e0c98f; }
+.vivencia-intro h1 { max-width: 670px; }
+.vivencia-intro p:not(.eyebrow) { max-width: 610px; line-height: 1.7; }
+.vivencia-status { margin: 20px 0 0; color: #dfdbd3; font-size: .9rem; }
+.vivencia-processo, .vivencia-interesse { padding: clamp(38px, 6vw, 80px) clamp(24px, 10vw, 150px); }
+.vivencia-processo, .vivencia-form { background: #fff; }
+.vivencia-etapas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.vivencia-etapas > div { border-top: 1px solid #c7a45d; padding-top: 16px; }
+.vivencia-etapas h3 { font: 1.35rem Georgia, serif; }
+.vivencia-etapas p, .vivencia-texto p { color: #4e4b46; line-height: 1.7; }
+.vivencia-interesse { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 6vw, 80px); scroll-margin-top: 16px; }
+.vivencia-form select, .vivencia-form input:not([type=checkbox]) { font-size: 1rem; }
+.vivencia-form .button { margin-top: 8px; }
+.vivencia-form .button:disabled { opacity: .65; cursor: default; }
+.vivencia-form .text-link { text-decoration: underline; }
+.vivencia-assinatura { border-left: 2px solid #b59758; padding-left: 14px; font: 1.2rem Georgia, serif; }
+@media (max-width: 720px) {
+  .vivencia-etapas, .vivencia-interesse { grid-template-columns: 1fr; }
+  .vivencia-etapas { gap: 14px; }
+}
