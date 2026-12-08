@@ -1,7 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { buildInterestWhatsAppUrl, BUSINESS_WHATSAPP_NUMBER } from "../web/mentoria/lead-whatsapp.mjs";
+import { buildInterestWhatsAppUrl, BUSINESS_WHATSAPP_NUMBER, resolveInterestSource } from "../web/mentoria/lead-whatsapp.mjs";
+
+test("origem do lead reconhece o link publicado na bio e preserva as outras rotas", () => {
+  const bio = new URLSearchParams("utm_source=ig&utm_medium=social&utm_content=link_in_bio");
+  assert.equal(resolveInterestSource(bio), "instagram_bio");
+  assert.equal(resolveInterestSource(new URLSearchParams("utm_source=Instagram")), "instagram_bio");
+  assert.equal(resolveInterestSource(new URLSearchParams("utm_medium=bio")), "instagram_bio");
+  assert.equal(resolveInterestSource(new URLSearchParams("utm_source=linktree")), "linktree");
+  assert.equal(resolveInterestSource(new URLSearchParams()), "website:mentoria_sales_page");
+});
 
 const readPage = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
