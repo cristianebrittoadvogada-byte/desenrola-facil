@@ -1,4 +1,4 @@
-import { buildInterestWhatsAppUrl } from "./lead-whatsapp.mjs";
+import { buildInterestWhatsAppUrl, resolveInterestSource } from "./lead-whatsapp.mjs";
 
 const form = document.getElementById("interest-form");
 const status = document.getElementById("form-message");
@@ -303,11 +303,8 @@ submitButton.addEventListener("click", async () => {
   continueLink.hidden = true;
 
   try {
-    const url = new URL(window.location.href);
     const source = siteChatReferralRequested ? "site_chat"
-      : url.searchParams.get("utm_source")?.toLowerCase() === "instagram" || url.searchParams.get("utm_medium")?.toLowerCase() === "bio"
-        ? "instagram_bio"
-        : url.searchParams.get("utm_source")?.toLowerCase() === "linktree" ? "linktree" : "website:mentoria_sales_page";
+      : resolveInterestSource(new URL(window.location.href).searchParams);
     const response = await fetch(intakeUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: config.key },

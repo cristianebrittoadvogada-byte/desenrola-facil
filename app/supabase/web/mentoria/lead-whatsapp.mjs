@@ -25,3 +25,10 @@ export function buildInterestWhatsAppUrl({ name, phone, email = "", focus = "pre
 }
 
 export const BUSINESS_WHATSAPP_NUMBER = BUSINESS_WHATSAPP;
+export function resolveInterestSource(params) {
+  const source = params.get("utm_source")?.toLowerCase();
+  const medium = params.get("utm_medium")?.toLowerCase();
+  if (source === "ig" || source === "instagram" || medium === "bio") return "instagram_bio";
+  if (source === "linktree") return "linktree";
+  return "website:mentoria_sales_page";
+}

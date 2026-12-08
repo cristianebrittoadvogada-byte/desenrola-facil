@@ -1,7 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { buildInterestWhatsAppUrl, BUSINESS_WHATSAPP_NUMBER } from "../web/mentoria/lead-whatsapp.mjs";
+import { buildInterestWhatsAppUrl, BUSINESS_WHATSAPP_NUMBER, resolveInterestSource } from "../web/mentoria/lead-whatsapp.mjs";
+
+test("origem do lead reconhece o link publicado na bio e preserva as outras rotas", () => {
+  const bio = new URLSearchParams("utm_source=ig&utm_medium=social&utm_content=link_in_bio");
+  assert.equal(resolveInterestSource(bio), "instagram_bio");
+  assert.equal(resolveInterestSource(new URLSearchParams("utm_source=Instagram")), "instagram_bio");
+  assert.equal(resolveInterestSource(new URLSearchParams("utm_medium=bio")), "instagram_bio");
+  assert.equal(resolveInterestSource(new URLSearchParams("utm_source=linktree")), "linktree");
+  assert.equal(resolveInterestSource(new URLSearchParams()), "website:mentoria_sales_page");
+});
 
 const readPage = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
@@ -41,11 +50,14 @@ test("página mantém WhatsApp correto, consentimento e layout responsivo", asyn
     readPage("../web/mentoria/index.html"), readPage("../web/mentoria/styles.css"), readPage("../web/mentoria/page.js"),
   ]);
   const links = [...html.matchAll(/href="(https:\/\/wa\.me\/[^\"]+)"/g)].map((match) => new URL(match[1]));
-  assert.ok(links.length >= 2);
+  assert.equal(links.length, 1);
   for (const link of links) assert.equal(link.pathname, `/${BUSINESS_WHATSAPP_NUMBER}`);
+  assert.match(html, /id="whatsapp-direct" href="https:\/\/wa\.me\//);
+  assert.match(html, /id="whatsapp-continue"[^>]+hidden/);
+  assert.match(script, /continueLink\.href = buildInterestWhatsAppUrl\(/);
   assert.match(html, /metodologia PPDD/i);
-  assert.match(html, /formato híbrido/i);
-  assert.match(html, /três parcelas no cartão/);
+  assert.match(html, /online durante três meses/i);
+  assert.match(html, /Pagamento por Pix ou cartão/);
   assert.match(html, /Autorizo a equipe Desenrola Fácil/);
   assert.match(html, /interest-phone[^>]+type="tel"[^>]+inputmode="tel"/);
   assert.match(css, /@media\(max-width:520px\)/);
