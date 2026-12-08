@@ -72,6 +72,7 @@ async function configureIntegratedCheckout() {
     checkoutCta.removeAttribute("target");
     checkoutCta.removeAttribute("rel");
     checkoutForm.hidden = true;
+    checkoutFallback.hidden = false;
   } catch { /* Keep the existing InfinitePay store link as the live fallback. */ }
 }
 
@@ -115,7 +116,6 @@ checkoutCta?.addEventListener("click", (event) => {
 
 checkoutForm?.addEventListener("input", (event) => {
   if (event.target !== checkoutNotice && event.target.id !== "checkout-company-website") checkoutRequestId = null;
-  checkoutFallback.hidden = true;
 });
 
 checkoutPhone?.addEventListener("input", () => {
@@ -139,7 +139,6 @@ checkoutForm?.addEventListener("submit", async (event) => {
   checkoutSubmit.disabled = true;
   checkoutSubmit.textContent = "Preparando o checkout…";
   checkoutStatus.textContent = "Registrando o pedido e preparando o pagamento…";
-  checkoutFallback.hidden = true;
   try {
     const response = await fetch(checkoutUrl, {
       method: "POST",
