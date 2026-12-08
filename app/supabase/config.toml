@@ -91,6 +91,9 @@ import_map = "./functions/infinitepay-webhook/deno.json"
 verify_jwt = false
 import_map = "./functions/lead-intake/deno.json"
 
+[functions.vivencia-intake]
+verify_jwt = false
+
 # Public sales-page assistant. Origin allowlist, explicit AI notice, request
 # limits, and provider credentials are checked inside the Edge Function.
 [functions.site-chat]

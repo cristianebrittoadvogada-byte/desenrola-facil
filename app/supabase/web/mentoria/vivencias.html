@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Escolha o destino e o formato das próximas Vivências Desenrola Fácil® com Cristiane Britto.">
+  <meta name="theme-color" content="#111111">
+  <title>Vivências Desenrola Fácil® | Lista de interesse</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./vivencias.css">
+  <script src="./supabase-config.js" defer></script>
+  <script type="module" src="./vivencias.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html"><span class="brand-mark">DF</span><span>DESENROLA FÁCIL<sup>®</sup></span></a>
+    <a class="header-link" href="#interesse">Lista de interesse</a>
+  </header>
+  <main>
+    <section class="vivencia-intro">
+      <p class="eyebrow">VIVÊNCIAS PRESENCIAIS COM CRISTIANE BRITTO</p>
+      <h1>Um dia fora do automático.</h1>
+      <p>Traga uma decisão que você vem adiando. Você experimenta A Pergunta Trocada, ensaia uma conversa e escreve o primeiro movimento que cabe na sua vida.</p>
+      <a class="button button-light" href="#interesse">Escolher destino e formato</a>
+      <p class="vivencia-status">Destinos e formatos em consulta. Datas, locais e valores serão divulgados após a definição.</p>
+    </section>
+    <section class="vivencia-processo" aria-labelledby="experiencia">
+      <h2 id="experiencia">Como é a experiência</h2>
+      <div class="vivencia-etapas">
+        <div><h3>A cena</h3><p>Uma conversa, um limite ou uma decisão do cotidiano que merece ser examinada de perto.</p></div>
+        <div><h3>A Pergunta Trocada</h3><p>Um exercício conduzido por Cristiane para abrir espaço para uma resposta diferente.</p></div>
+        <div><h3>O primeiro movimento</h3><p>Um ensaio prático em grupo e um próximo passo que você escolhe e leva com você.</p></div>
+      </div>
+    </section>
+    <section class="vivencia-interesse" id="interesse" aria-labelledby="interesse-titulo">
+      <div class="vivencia-texto">
+        <h2 id="interesse-titulo">Qual vivência cabe na sua vida?</h2>
+        <p>Escolha o destino, o formato e a disponibilidade. Se quiser receber detalhes antes da abertura das inscrições, deixe seu contato.</p>
+        <p>Entrar na lista é gratuito e não reserva vaga.</p>
+        <p class="vivencia-assinatura">“Eu não motivo, eu movimento.”</p>
+      </div>
+      <form class="interest-form vivencia-form" id="vivencia-form">
+        <label for="v-destino">Destino</label>
+        <select id="v-destino" name="destination" required>
+          <option value="">Escolha seu destino</option><option value="petropolis">Petrópolis</option><option value="itaipava">Itaipava</option><option value="angra">Angra dos Reis</option><option value="mangaratiba">Mangaratiba</option><option value="rio-claro">Rio Claro (RJ)</option><option value="barra">Barra da Tijuca</option><option value="outro">Outro destino</option><option value="flexivel">Tenho flexibilidade</option>
+        </select>
+        <div id="v-outro" hidden>
+          <label for="v-sugestao">Qual cidade ou região?</label>
+          <input id="v-sugestao" name="destination_suggestion" minlength="2" maxlength="70" placeholder="Só o nome do destino">
+        </div>
+        <label for="v-formato">Formato</label>
+        <select id="v-formato" name="format" required>
+          <option value="">Escolha o formato</option><option value="um-dia">Uma vivência de um dia</option><option value="serra">Um fim de semana na serra</option><option value="mar">Uma experiência à beira-mar</option><option value="intimista">Um encontro intimista</option><option value="tres-dias">Três dias em um destino especial</option><option value="flexivel">Quero conhecer as opções</option>
+        </select>
+        <label for="v-disponibilidade">Quando você costuma ter disponibilidade?</label>
+        <select id="v-disponibilidade" name="availability" required>
+          <option value="">Escolha uma opção</option><option value="sabado">Sábado</option><option value="domingo">Domingo</option><option value="fim-de-semana">Fim de semana inteiro</option><option value="dia-util">Dia de semana</option><option value="flexivel">Tenho flexibilidade</option>
+        </select>
+        <label for="v-intencao">O que você gostaria de receber?</label>
+        <select id="v-intencao" name="intent" required>
+          <option value="">Escolha uma opção</option><option value="quero-participar">Quero conversar para participar</option><option value="depende-investimento">Quero saber o investimento e o que inclui</option><option value="acompanhar">Quero saber quando houver novidades</option>
+        </select>
+        <div id="v-contato" hidden>
+          <label for="v-nome">Seu nome</label>
+          <input id="v-nome" name="name" required minlength="2" maxlength="160" autocomplete="name" disabled>
+          <label for="v-telefone">WhatsApp com DDD</label>
+          <input id="v-telefone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required disabled>
+          <label class="consent"><input name="contact_consent" type="checkbox" required disabled><span>Autorizo a equipe Desenrola Fácil a me contatar pelo WhatsApp sobre as vivências que solicitei. <a href="./privacidade.html#vivencias">Como meus dados são usados</a>.</span></label>
+        </div>
+        <label class="honeypot" aria-hidden="true">Deixe em branco<input name="company_website" tabindex="-1" autocomplete="off"></label>
+        <button class="button button-primary" type="submit" disabled>Preparar escolhas</button>
+        <p class="form-message" id="v-status" role="status" tabindex="-1"></p>
+        <a class="text-link" id="v-whatsapp" href="https://wa.me/5521967371083?text=Ol%C3%A1%21%20Tenho%20interesse%20nas%20Viv%C3%AAncias%20Desenrola%20F%C3%A1cil." target="_blank" rel="noopener noreferrer">Prefiro conversar pelo WhatsApp</a>
+        <noscript><p class="fine-print">Use o link do WhatsApp para falar com a equipe.</p></noscript>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="./index.html"><span class="brand-mark">DF</span><span>DESENROLA FÁCIL<sup>®</sup></span></a><a href="./privacidade.html#vivencias">Privacidade</a></footer>
+</body>
+</html>
