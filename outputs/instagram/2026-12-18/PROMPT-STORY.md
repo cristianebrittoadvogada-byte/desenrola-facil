@@ -1,0 +1,3 @@
+# Continuação do Story de 18/12/2026
+
+Ao receber o pedido da Cris para executar esta publicação, use a sessão já conectada no computador. Confira se a continuação já foi publicada e evite duplicidade. Publique agora apenas o vídeo `outputs/instagram/2026-12-18/Desenrola-Continuacao.mp4` nos Stories do Instagram @cristianebritto.desenrola pelo Meta Business Suite, sem enquete, edição ou agendamento. Não altere outras publicações. Se houver bloqueio, pare sem repetir login ou alterar senha. Confirme o resultado na conta e informe horário e status. Se o Story original já tiver expirado, avise antes de publicar a continuação isolada.
