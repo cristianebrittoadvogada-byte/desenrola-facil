@@ -15,3 +15,14 @@ Esta diretriz foi autorizada pela titular em 7 de dezembro de 2026 e vale até q
 - Use a autorização operacional permanente para acessar, preencher, corrigir, salvar e concluir as etapas fiscal e de repasse legalmente delegáveis, sem pedir nova aprovação para ações operacionais já autorizadas. Use dados confirmados e canais oficiais. Verifique o vínculo com o ativo certo do Instagram e preserve a conta de repasse existente. Se necessário, inicie uma entrevista fiscal nessa conta, sem criar conta duplicada.
 - Encaminhe à titular a autenticação pessoal, a assinatura fiscal ou outra confirmação que a plataforma ou a lei exija que ela faça. Prepare antes todos os passos disponíveis. Nunca simule assinatura ou declare validação sem comprová-la.
 - Quando a titular definir esta pendência como tarefa exclusiva, suspenda as atividades paralelas até nova instrução. Registre o ponto exato de retomada e evite verificações repetidas.
+
+## Stories e Reels de @cristianebritto.desenrola · 18/12/2026
+
+Aplicar às próximas peças da mentoria. Preservar a identidade visual aprovada e a metodologia autoral de Cristiane Britto.
+
+- Escrever para quem acaba de conhecer o perfil. Abrir com uma pergunta curta que mostre o custo de uma escolha ou uma cena cotidiana. Usar a segunda pessoa. Evitar termos técnicos, títulos acumulados e tom de aula.
+- Conduzir A Pergunta Trocada pela experiência. Mostrar a pergunta habitual, explorar o que ela pode esconder, formular uma nova pergunta e oferecer um pequeno passo prático. Distribuir entre telas, fala e legenda. Mostrar como a pessoa poderia agir de outro jeito.
+- Usar uma ideia por tela, contraste alto, poucos estilos de letra e espaço livre. Preservar preto, dourado e azul. Conferir no celular com os controles do formato visíveis. Manter texto longe das bordas, do rodapé e dos botões laterais.
+- Não repetir nome, @ ou marca no alto e no rodapé. Se usar “Eu movimento com direção”, reservar para um único fechamento discreto. Preservar a frase autoral “Eu não motivo, eu movimento.”
+- Exemplo fictício de negociação. Você cobra R$ 600 e o cliente pede R$ 400. “E se você perder o cliente?” pode esconder medo de ouvir um não. “O que você pode oferecer por R$ 400?” Antes de responder, escolha o que cabe nesse valor. Um desconto pode ser uma escolha consciente.
+- Antes de entregar, verificar se a primeira tela faz sentido sozinha para quem nunca participou da mentoria, se cada frase é legível de relance e se há uma decisão concreta ao final.
